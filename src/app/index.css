@@ -1,0 +1,589 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* ==========================================
+   1. VARIABLES - COLORES Y TIPOGRAFÍA
+========================================== */
+
+:root {
+  /* Colores de Marca */
+  --color-brand-500: #29b968;
+  --color-brand-600: #20a85e;
+  --color-brand-700: #16864a;
+
+  /* Colores Neutrales */
+  --color-neutral-900: #202b26;
+  --color-neutral-800: #24332a;
+  --color-neutral-700: #39483f;
+  --color-neutral-600: #536259;
+  --color-neutral-500: #718078;
+  --color-neutral-400: #a3b1a9;
+  --color-neutral-300: #d1dbd5;
+  --color-neutral-200: #e5ebe7;
+  --color-neutral-100: #f1f5f3;
+
+  /* Tipografía */
+  --font-sans: "Inter Variable", Inter, sans-serif;
+}
+
+/* ==========================================
+   2. RESET GLOBAL
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-neutral-900);
+  background: white;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: var(--color-brand-600);
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+a:hover {
+  color: var(--color-brand-700);
+}
+
+/* ==========================================
+   3. TIPOGRAFÍA SEMÁNTICA
+========================================== */
+
+.text-title-lg {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.text-title-md {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+
+.text-headline-lg {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-600);
+}
+
+.text-caption {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-600);
+}
+
+/* Variantes de color */
+.text-white {
+  color: white;
+}
+
+.text-dark {
+  color: var(--color-neutral-900);
+}
+
+.text-muted {
+  color: var(--color-neutral-600);
+}
+
+/* ==========================================
+   4. BOTONES
+========================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  transition: all 150ms ease-out;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--color-brand-500);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-600);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:active {
+  background-color: var(--color-brand-700);
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-neutral-300);
+  color: var(--color-neutral-500);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--color-brand-600);
+  border: 2px solid var(--color-brand-500);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-neutral-100);
+  border-color: var(--color-brand-600);
+}
+
+/* ==========================================
+   5. LINKS
+========================================== */
+
+.link {
+  background: none;
+  border: none;
+  color: var(--color-neutral-600);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 150ms ease-out;
+  padding: 0;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-brand-600);
+}
+
+.link:active {
+  color: var(--color-brand-700);
+}
+
+.link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   6. INPUTS
+========================================== */
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 150ms ease-out;
+  background: white;
+  color: #000;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px rgba(41, 185, 104, 0.1);
+}
+
+.input:disabled {
+  background-color: var(--color-neutral-200);
+  color: var(--color-neutral-500);
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: var(--color-neutral-400);
+}
+
+/* ==========================================
+   7. COMPONENTES ESPECIALES
+========================================== */
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-neutral-200);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 150ms ease-out;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+
+/* ==========================================
+   8. FLEXBOX - CLASES DE UTILIDAD
+========================================== */
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+/* ==========================================
+   9. SPACING - CLASES DE UTILIDAD
+========================================== */
+
+/* Gap */
+.gap-sm { gap: 8px; }
+.gap-md { gap: 12px; }
+.gap-lg { gap: 16px; }
+.gap-xl { gap: 24px; }
+.gap-2xl { gap: 32px; }
+
+/* Padding */
+.p-sm { padding: 8px; }
+.p-md { padding: 12px; }
+.p-lg { padding: 16px; }
+.p-xl { padding: 24px; }
+.p-2xl { padding: 32px; }
+
+.px-sm { padding-left: 8px; padding-right: 8px; }
+.px-lg { padding-left: 16px; padding-right: 16px; }
+.px-xl { padding-left: 24px; padding-right: 24px; }
+
+.py-sm { padding-top: 8px; padding-bottom: 8px; }
+.py-lg { padding-top: 16px; padding-bottom: 16px; }
+.py-xl { padding-top: 24px; padding-bottom: 24px; }
+
+/* Margin */
+.m-0 { margin: 0; }
+.m-auto { margin: auto; }
+
+.mb-sm { margin-bottom: 8px; }
+.mb-md { margin-bottom: 12px; }
+.mb-lg { margin-bottom: 16px; }
+.mb-xl { margin-bottom: 24px; }
+
+.mt-sm { margin-top: 8px; }
+.mt-md { margin-top: 12px; }
+.mt-lg { margin-top: 16px; }
+.mt-xl { margin-top: 24px; }
+.mt-2xl { margin-top: 32px; }
+
+/* ==========================================
+   10. TAMAÑO - CLASES DE UTILIDAD
+========================================== */
+
+.w-full { width: 100%; }
+.w-1\/2 { width: 50%; }
+
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+.max-w-sm { max-width: 400px; }
+.max-w-md { max-width: 500px; }
+.max-w-lg { max-width: 600px; }
+
+/* ==========================================
+   11. BORDER RADIUS - CLASES DE UTILIDAD
+========================================== */
+
+.rounded-sm { border-radius: 4px; }
+.rounded-md { border-radius: 8px; }
+.rounded-lg { border-radius: 12px; }
+.rounded-xl { border-radius: 16px; }
+.rounded-full { border-radius: 9999px; }
+
+/* ==========================================
+   12. BORDER - CLASES DE UTILIDAD
+========================================== */
+
+.border { border: 1px solid var(--color-neutral-300); }
+.border-2 { border: 2px solid; }
+.border-r { border-right: 1px solid var(--color-neutral-300); }
+.border-brand { border-color: var(--color-brand-500); }
+
+/* ==========================================
+   13. BACKGROUND - CLASES DE UTILIDAD
+========================================== */
+
+.bg-white { background: white; }
+.bg-dark { background: #1a1f1c; }
+.bg-light { background: var(--color-neutral-100); }
+.bg-brand-light { background: rgba(41, 185, 104, 0.1); }
+
+/* ==========================================
+   14. TEXT - CLASES DE UTILIDAD
+========================================== */
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+/* ==========================================
+   15. OTROS - CLASES DE UTILIDAD
+========================================== */
+
+.overflow-hidden { overflow: hidden; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+
+/* ==========================================
+   16. LAYOUTS ESPECIALES
+========================================== */
+
+.split-screen {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #1a1f1c;
+}
+
+.split-left {
+  width: 50%;
+  overflow: hidden;
+  border-right: 1px solid #39483f;
+}
+
+.split-right {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 400px;
+  gap: 24px;
+}
+
+.title-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.title-splash {
+  font-size: 56px;
+  font-weight: 700;
+  color: white;
+}
+
+.subtitle-splash {
+  font-size: 40px;
+  font-weight: 600;
+  color: white;
+}
+
+.splash-description {
+  font-size: 16px;
+  color: white;
+  margin: 0;
+}
+
+.splash-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+.splash-actions .btn {
+  width: 100%;
+}
+
+.splash-actions .link {
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.splash-actions .link:hover {
+  color: white;
+}
+
+/* ==========================================
+   17. DARK MODE
+========================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f1f5f3;
+    background: #1a1f1c;
+  }
+
+  body {
+    background: #1a1f1c;
+    color: #f1f5f3;
+  }
+
+  .text-body-md,
+  .text-caption {
+    color: #a3b1a9;
+  }
+
+  .text-dark {
+    color: #f1f5f3;
+  }
+
+  .link {
+    color: #a3b1a9;
+  }
+
+  .link:hover {
+    color: #40d783;
+  }
+
+  .link:active {
+    color: #70dda0;
+  }
+
+  .input {
+    background: #24332a;
+    border-color: #39483f;
+    color: #f1f5f3;
+  }
+
+  .input:focus {
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 3px rgba(41, 185, 104, 0.1);
+  }
+
+  .input::placeholder {
+    color: #718078;
+  }
+
+  .btn-primary:disabled {
+    background-color: #39483f;
+    color: #718078;
+  }
+
+  .btn-secondary {
+    background-color: #24332a;
+    color: #40d783;
+    border-color: #20a85e;
+  }
+
+  .card {
+    background: #24332a;
+    border-color: #39483f;
+  }
+
+  .bg-white {
+    background: #24332a;
+  }
+
+  .bg-light {
+    background: #2d4035;
+  }
+
+  .border,
+  .border-r {
+    border-color: #39483f;
+  }
+
+  a {
+    color: #40d783;
+  }
+
+  a:hover {
+    color: #70dda0;
+  }
+}
