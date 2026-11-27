@@ -34,7 +34,7 @@ export default function SplashScreen() {
             {/* Botón: ir a login */}
             <button 
               className="btn btn-primary"
-              onClick={() => navigate('/login')}
+              onClick={() => navigate('/register')}
             >
               Registrate
             </button>
