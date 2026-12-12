@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Carpeta donde el escritorio de Claude deja los archivos del chat
+Claude outputs/

@@ -221,6 +221,47 @@
 }
 
 /* ==========================================================================
+   LEAFLET
+   Los controles del mapa vienen con tema claro de fábrica. Se reskinean aquí,
+   fuera de los componentes, porque Leaflet los inyecta en el DOM por su
+   cuenta y no pasan por React.
+   ========================================================================== */
+
+@layer components {
+  .leaflet-container {
+    background: var(--color-surface-700);
+    font-family: var(--font-sans);
+  }
+
+  .leaflet-control-zoom a {
+    background: var(--color-surface-800);
+    color: var(--color-content-primary);
+    border-color: var(--color-surface-600);
+  }
+
+  .leaflet-control-zoom a:hover {
+    background: var(--color-surface-700);
+    color: var(--color-brand-400);
+  }
+
+  .leaflet-control-attribution {
+    background: rgb(28 38 33 / 0.85);
+    color: var(--color-content-muted);
+    font-size: 11px;
+  }
+
+  .leaflet-control-attribution a {
+    color: var(--color-brand-400);
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background: var(--color-surface-800);
+    color: var(--color-content-primary);
+  }
+}
+
+/* ==========================================================================
    UTILIDADES PROPIAS
    ========================================================================== */
 

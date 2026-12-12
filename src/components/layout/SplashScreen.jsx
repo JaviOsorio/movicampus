@@ -15,6 +15,7 @@ export default function SplashScreen() {
     <div className="flex min-h-dvh flex-col bg-surface-900 lg:flex-row">
       <MapFrame
         title="Mapa de Bogotá"
+        interactive={false}
         className="h-[42dvh] w-full shrink-0 lg:h-auto lg:min-h-dvh lg:w-1/2 lg:border-r lg:border-surface-600"
       />
 

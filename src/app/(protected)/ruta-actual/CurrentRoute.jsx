@@ -15,6 +15,7 @@ export default function CurrentRoute() {
 
       <MapFrame
         title={`Mapa hacia ${activeRoute.destination}`}
+        stops={activeRoute.stops}
         className="h-64 w-full rounded-2xl sm:h-80 lg:h-[420px]"
       />
 

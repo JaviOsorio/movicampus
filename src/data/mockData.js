@@ -66,13 +66,28 @@ export const routesByTransport = {
   ],
 }
 
-/** Ruta activa mostrada en la vista «Ruta actual». */
+/**
+ * Ruta activa mostrada en la vista «Ruta actual».
+ *
+ * `coords` son pares [latitud, longitud] sobre Teusaquillo, Bogotá: alimentan
+ * los marcadores y la polilínea del mapa.
+ */
 export const activeRoute = {
   destination: 'Biblioteca principal',
   eta: 'Llegada en 5 min',
   stops: [
-    { id: 'biblioteca-central', name: 'Biblioteca central', eta: 'Llegada en 5 min' },
-    { id: 'estadio-deportivo', name: 'Estadio deportivo', eta: 'Llegada en 14 min' },
+    {
+      id: 'biblioteca-central',
+      name: 'Biblioteca central',
+      eta: 'Llegada en 5 min',
+      coords: [4.6486, -74.062],
+    },
+    {
+      id: 'estadio-deportivo',
+      name: 'Estadio deportivo',
+      eta: 'Llegada en 14 min',
+      coords: [4.643, -74.0705],
+    },
   ],
 }
 
