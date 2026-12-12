@@ -1,589 +1,278 @@
 @import "@fontsource-variable/inter";
 @import "tailwindcss";
 
-/* ==========================================
-   1. VARIABLES - COLORES Y TIPOGRAFÍA
-========================================== */
+/* ==========================================================================
+   MoviCampus · Design System
+   Fuente de verdad de tokens. La paleta y la escala tipográfica provienen de
+   la "Guía visual de estilos" del documento del proyecto (sección 1).
+   La interfaz es dark-only: el prototipo (3.1 y 3.2) no define tema claro.
+   ========================================================================== */
 
-:root {
-  /* Colores de Marca */
-  --color-brand-500: #29b968;
-  --color-brand-600: #20a85e;
-  --color-brand-700: #16864a;
+@theme {
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
 
-  /* Colores Neutrales */
-  --color-neutral-900: #202b26;
-  --color-neutral-800: #24332a;
-  --color-neutral-700: #39483f;
-  --color-neutral-600: #536259;
-  --color-neutral-500: #718078;
-  --color-neutral-400: #a3b1a9;
-  --color-neutral-300: #d1dbd5;
-  --color-neutral-200: #e5ebe7;
-  --color-neutral-100: #f1f5f3;
+  /* --- Marca (paleta oficial) --------------------------------------- */
+  --color-brand-50: #e6fdf1; /* Mint — texto sobre fondos de marca */
+  --color-brand-400: #00e57d; /* Primary tap / estado activo */
+  --color-brand-500: #00b863; /* Primary default */
+  --color-brand-600: #009a53;
+  --color-brand-700: #007a41;
 
-  /* Tipografía */
-  --font-sans: "Inter Variable", Inter, sans-serif;
+  /* --- Superficies (derivadas de #1C2621) --------------------------- */
+  --color-surface-950: #141b17; /* Fondo de página */
+  --color-surface-900: #1c2621; /* Fondo base oficial */
+  --color-surface-800: #243029; /* Tarjetas */
+  --color-surface-700: #2d3b34; /* Tarjetas elevadas / filas */
+  --color-surface-600: #3a4a42; /* Bordes y divisores */
+
+  /* --- Contenido ----------------------------------------------------- */
+  --color-content-primary: #f1f5f3;
+  --color-content-muted: #a3b3ab; /* Gris oficial */
+  --color-content-disabled: #6b7a72;
+
+  /* --- Estados ------------------------------------------------------- */
+  --color-state-success: #00b863;
+  --color-state-warning: #f5c518;
+  --color-state-error: #e5484d;
+  --color-state-info: #2d7ff9;
+
+  /* --- Escala tipográfica (tamaño / interlineado / peso) ------------- */
+  --text-title-l: 24px;
+  --text-title-l--line-height: 32px;
+  --text-title-l--font-weight: 700;
+
+  --text-title-m: 18px;
+  --text-title-m--line-height: 24px;
+  --text-title-m--font-weight: 600;
+
+  --text-headline-l: 16px;
+  --text-headline-l--line-height: 20px;
+  --text-headline-l--font-weight: 700;
+
+  --text-headline-m: 16px;
+  --text-headline-m--line-height: 20px;
+  --text-headline-m--font-weight: 600;
+
+  --text-headline-s: 16px;
+  --text-headline-s--line-height: 20px;
+  --text-headline-s--font-weight: 500;
+
+  --text-body-l: 16px;
+  --text-body-l--line-height: 24px;
+  --text-body-l--font-weight: 400;
+
+  --text-body-m: 14px;
+  --text-body-m--line-height: 18px;
+  --text-body-m--font-weight: 500;
+
+  --text-caption: 14px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+
+  /* --- Altura de las barras de navegación ---------------------------- */
+  --spacing-topbar: 4rem; /* 64px */
+  --spacing-bottombar: 4.5rem; /* 72px */
 }
 
-/* ==========================================
-   2. RESET GLOBAL
-========================================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-sans);
-  color: var(--color-neutral-900);
-  background: white;
-  line-height: 1.5;
-  min-height: 100vh;
-}
-
-button, input, textarea, select {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-a {
-  color: var(--color-brand-600);
-  text-decoration: none;
-  transition: color 150ms ease-out;
-}
-
-a:hover {
-  color: var(--color-brand-700);
-}
-
-/* ==========================================
-   3. TIPOGRAFÍA SEMÁNTICA
-========================================== */
-
-.text-title-lg {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-}
-
-.text-title-md {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.25px;
-}
-
-.text-headline-lg {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.text-headline-md {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.text-body-lg {
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.text-body-md {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-neutral-600);
-}
-
-.text-caption {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-neutral-600);
-}
-
-/* Variantes de color */
-.text-white {
-  color: white;
-}
-
-.text-dark {
-  color: var(--color-neutral-900);
-}
-
-.text-muted {
-  color: var(--color-neutral-600);
-}
-
-/* ==========================================
-   4. BOTONES
-========================================== */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 600;
-  border: none;
-  transition: all 150ms ease-out;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn-primary {
-  background-color: var(--color-brand-500);
-  color: white;
-}
-
-.btn-primary:hover {
-  background-color: var(--color-brand-600);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.btn-primary:active {
-  background-color: var(--color-brand-700);
-}
-
-.btn-primary:disabled {
-  background-color: var(--color-neutral-300);
-  color: var(--color-neutral-500);
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-.btn-secondary {
-  background-color: white;
-  color: var(--color-brand-600);
-  border: 2px solid var(--color-brand-500);
-}
-
-.btn-secondary:hover {
-  background-color: var(--color-neutral-100);
-  border-color: var(--color-brand-600);
-}
-
-/* ==========================================
-   5. LINKS
-========================================== */
-
-.link {
-  background: none;
-  border: none;
-  color: var(--color-neutral-600);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 150ms ease-out;
-  padding: 0;
-  text-decoration: none;
-}
-
-.link:hover {
-  color: var(--color-brand-600);
-}
-
-.link:active {
-  color: var(--color-brand-700);
-}
-
-.link:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ==========================================
-   6. INPUTS
-========================================== */
-
-.input {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--color-neutral-300);
-  border-radius: 8px;
-  font-size: 14px;
-  font-family: inherit;
-  transition: all 150ms ease-out;
-  background: white;
-  color: #000;
-}
-
-.input:focus {
-  outline: none;
-  border-color: var(--color-brand-500);
-  box-shadow: 0 0 0 3px rgba(41, 185, 104, 0.1);
-}
-
-.input:disabled {
-  background-color: var(--color-neutral-200);
-  color: var(--color-neutral-500);
-  cursor: not-allowed;
-}
-
-.input::placeholder {
-  color: var(--color-neutral-400);
-}
-
-/* ==========================================
-   7. COMPONENTES ESPECIALES
-========================================== */
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 16px;
-  border: 1px solid var(--color-neutral-200);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  transition: all 150ms ease-out;
-}
-
-.card:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 600;
-  background-color: var(--color-neutral-100);
-  color: var(--color-neutral-900);
-}
-
-/* ==========================================
-   8. FLEXBOX - CLASES DE UTILIDAD
-========================================== */
-
-.flex {
-  display: flex;
-}
-
-.flex-col {
-  flex-direction: column;
-}
-
-.flex-row {
-  flex-direction: row;
-}
-
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.flex-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.items-center {
-  align-items: center;
-}
-
-.items-start {
-  align-items: flex-start;
-}
-
-.items-end {
-  align-items: flex-end;
-}
-
-.justify-center {
-  justify-content: center;
-}
-
-.justify-between {
-  justify-content: space-between;
-}
-
-.justify-end {
-  justify-content: flex-end;
-}
-
-/* ==========================================
-   9. SPACING - CLASES DE UTILIDAD
-========================================== */
-
-/* Gap */
-.gap-sm { gap: 8px; }
-.gap-md { gap: 12px; }
-.gap-lg { gap: 16px; }
-.gap-xl { gap: 24px; }
-.gap-2xl { gap: 32px; }
-
-/* Padding */
-.p-sm { padding: 8px; }
-.p-md { padding: 12px; }
-.p-lg { padding: 16px; }
-.p-xl { padding: 24px; }
-.p-2xl { padding: 32px; }
-
-.px-sm { padding-left: 8px; padding-right: 8px; }
-.px-lg { padding-left: 16px; padding-right: 16px; }
-.px-xl { padding-left: 24px; padding-right: 24px; }
-
-.py-sm { padding-top: 8px; padding-bottom: 8px; }
-.py-lg { padding-top: 16px; padding-bottom: 16px; }
-.py-xl { padding-top: 24px; padding-bottom: 24px; }
-
-/* Margin */
-.m-0 { margin: 0; }
-.m-auto { margin: auto; }
-
-.mb-sm { margin-bottom: 8px; }
-.mb-md { margin-bottom: 12px; }
-.mb-lg { margin-bottom: 16px; }
-.mb-xl { margin-bottom: 24px; }
-
-.mt-sm { margin-top: 8px; }
-.mt-md { margin-top: 12px; }
-.mt-lg { margin-top: 16px; }
-.mt-xl { margin-top: 24px; }
-.mt-2xl { margin-top: 32px; }
-
-/* ==========================================
-   10. TAMAÑO - CLASES DE UTILIDAD
-========================================== */
-
-.w-full { width: 100%; }
-.w-1\/2 { width: 50%; }
-
-.h-full { height: 100%; }
-.min-h-screen { min-height: 100vh; }
-
-.max-w-sm { max-width: 400px; }
-.max-w-md { max-width: 500px; }
-.max-w-lg { max-width: 600px; }
-
-/* ==========================================
-   11. BORDER RADIUS - CLASES DE UTILIDAD
-========================================== */
-
-.rounded-sm { border-radius: 4px; }
-.rounded-md { border-radius: 8px; }
-.rounded-lg { border-radius: 12px; }
-.rounded-xl { border-radius: 16px; }
-.rounded-full { border-radius: 9999px; }
-
-/* ==========================================
-   12. BORDER - CLASES DE UTILIDAD
-========================================== */
-
-.border { border: 1px solid var(--color-neutral-300); }
-.border-2 { border: 2px solid; }
-.border-r { border-right: 1px solid var(--color-neutral-300); }
-.border-brand { border-color: var(--color-brand-500); }
-
-/* ==========================================
-   13. BACKGROUND - CLASES DE UTILIDAD
-========================================== */
-
-.bg-white { background: white; }
-.bg-dark { background: #1a1f1c; }
-.bg-light { background: var(--color-neutral-100); }
-.bg-brand-light { background: rgba(41, 185, 104, 0.1); }
-
-/* ==========================================
-   14. TEXT - CLASES DE UTILIDAD
-========================================== */
-
-.text-center { text-align: center; }
-.text-left { text-align: left; }
-.text-right { text-align: right; }
-
-.font-medium { font-weight: 500; }
-.font-semibold { font-weight: 600; }
-.font-bold { font-weight: 700; }
-
-/* ==========================================
-   15. OTROS - CLASES DE UTILIDAD
-========================================== */
-
-.overflow-hidden { overflow: hidden; }
-.relative { position: relative; }
-.absolute { position: absolute; }
-
-/* ==========================================
-   16. LAYOUTS ESPECIALES
-========================================== */
-
-.split-screen {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  background: #1a1f1c;
-}
-
-.split-left {
-  width: 50%;
-  overflow: hidden;
-  border-right: 1px solid #39483f;
-}
-
-.split-right {
-  width: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 40px;
-}
-
-.content-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 400px;
-  gap: 24px;
-}
-
-.title-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  margin-bottom: 16px;
-}
-
-.title-splash {
-  font-size: 56px;
-  font-weight: 700;
-  color: white;
-}
-
-.subtitle-splash {
-  font-size: 40px;
-  font-weight: 600;
-  color: white;
-}
-
-.splash-description {
-  font-size: 16px;
-  color: white;
-  margin: 0;
-}
-
-.splash-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  margin-top: 32px;
-}
-
-.splash-actions .btn {
-  width: 100%;
-}
-
-.splash-actions .link {
-  color: rgba(255, 255, 255, 0.85);
-  text-align: center;
-}
-
-.splash-actions .link:hover {
-  color: white;
-}
-
-/* ==========================================
-   17. DARK MODE
-========================================== */
-
-@media (prefers-color-scheme: dark) {
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
   :root {
-    color: #f1f5f3;
-    background: #1a1f1c;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: #1a1f1c;
-    color: #f1f5f3;
+    min-height: 100dvh;
+    background-color: var(--color-surface-950);
+    color: var(--color-content-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
 
-  .text-body-md,
-  .text-caption {
-    color: #a3b1a9;
+  /* El foco visible nunca se elimina: se sustituye por un anillo de marca. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
   }
 
-  .text-dark {
-    color: #f1f5f3;
+  button {
+    cursor: pointer;
   }
 
-  .link {
-    color: #a3b1a9;
+  /* Evita que un mapa embebido capture el scroll de la página en móvil. */
+  iframe {
+    border: 0;
+  }
+}
+
+/* ==========================================================================
+   COMPONENTES
+   Solo patrones que se repiten en varias pantallas. Todo lo demás se resuelve
+   con utilidades de Tailwind para no duplicar el framework.
+   ========================================================================== */
+
+@layer components {
+  /* --- Botones ------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3
+           text-headline-m whitespace-nowrap transition-colors duration-150
+           disabled:cursor-not-allowed;
   }
 
-  .link:hover {
-    color: #40d783;
-  }
-
-  .link:active {
-    color: #70dda0;
-  }
-
-  .input {
-    background: #24332a;
-    border-color: #39483f;
-    color: #f1f5f3;
-  }
-
-  .input:focus {
-    border-color: var(--color-brand-500);
-    box-shadow: 0 0 0 3px rgba(41, 185, 104, 0.1);
-  }
-
-  .input::placeholder {
-    color: #718078;
-  }
-
-  .btn-primary:disabled {
-    background-color: #39483f;
-    color: #718078;
+  .btn-primary {
+    @apply bg-brand-500 text-white hover:bg-brand-400 active:bg-brand-600
+           disabled:bg-surface-600 disabled:text-content-disabled;
   }
 
   .btn-secondary {
-    background-color: #24332a;
-    color: #40d783;
-    border-color: #20a85e;
+    @apply border border-brand-500 bg-transparent text-brand-400
+           hover:bg-brand-500/10 active:bg-brand-500/20
+           disabled:border-surface-600 disabled:text-content-disabled;
   }
 
+  .btn-ghost {
+    @apply text-content-muted hover:bg-surface-800 hover:text-content-primary;
+  }
+
+  /* --- Enlace de acción ---------------------------------------------- */
+  /* `py-2` mantiene el área táctil por encima de 32 px sin alterar el
+     aspecto del enlace. */
+  .link {
+    @apply inline-flex items-center justify-center bg-transparent py-2
+           text-body-m text-content-muted transition-colors duration-150
+           hover:text-brand-400 active:text-brand-500
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* --- Campos de formulario ------------------------------------------ */
+  .field-label {
+    /* USAB-03: contraste reforzado en las etiquetas del formulario. */
+    @apply text-caption font-semibold text-content-primary;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-surface-600 bg-surface-800 px-4 py-3
+           text-body-l text-content-primary transition-all duration-150
+           placeholder:text-content-disabled
+           disabled:cursor-not-allowed disabled:bg-surface-700
+           disabled:text-content-disabled;
+  }
+
+  /* USAB-03: borde luminoso en el campo activo. */
+  .input:focus {
+    @apply border-brand-400 outline-none;
+    box-shadow: 0 0 0 3px rgb(0 229 125 / 0.18);
+  }
+
+  /* --- Contenedores --------------------------------------------------- */
   .card {
-    background: #24332a;
-    border-color: #39483f;
+    @apply rounded-2xl border border-surface-600/60 bg-surface-800 p-4;
   }
 
-  .bg-white {
-    background: #24332a;
+  .card-row {
+    @apply flex items-center gap-4 rounded-2xl bg-surface-800 p-4
+           transition-colors duration-150;
   }
 
-  .bg-light {
-    background: #2d4035;
+  .card-row-interactive {
+    @apply flex w-full items-center gap-4 rounded-2xl bg-surface-800 p-4
+           text-left transition-colors duration-150 hover:bg-surface-700
+           focus-visible:bg-surface-700;
   }
 
-  .border,
-  .border-r {
-    border-color: #39483f;
+  /* --- Píldoras de navegación (escritorio) ---------------------------- */
+  .nav-pill {
+    @apply rounded-lg px-4 py-2 text-body-m font-semibold transition-colors
+           duration-150;
   }
 
-  a {
-    color: #40d783;
+  .nav-pill-active {
+    @apply bg-brand-400 text-surface-900;
   }
 
-  a:hover {
-    color: #70dda0;
+  .nav-pill-idle {
+    @apply bg-brand-500 text-white hover:bg-brand-400 hover:text-surface-900;
+  }
+
+  /* --- Segmented control (Buses / Bicicletas / Scooters) -------------- */
+  .segmented {
+    @apply inline-flex items-center gap-1 rounded-full bg-surface-700 p-1;
+  }
+
+  .segmented-item {
+    @apply rounded-full px-4 py-2 text-body-m transition-colors duration-150;
+  }
+
+  .segmented-item-active {
+    @apply bg-brand-500 text-white;
+  }
+
+  .segmented-item-idle {
+    @apply text-content-muted hover:text-content-primary;
+  }
+}
+
+/* ==========================================================================
+   LEAFLET
+   Los controles del mapa vienen con tema claro de fábrica. Se reskinean aquí,
+   fuera de los componentes, porque Leaflet los inyecta en el DOM por su
+   cuenta y no pasan por React.
+   ========================================================================== */
+
+@layer components {
+  .leaflet-container {
+    background: var(--color-surface-700);
+    font-family: var(--font-sans);
+  }
+
+  .leaflet-control-zoom a {
+    background: var(--color-surface-800);
+    color: var(--color-content-primary);
+    border-color: var(--color-surface-600);
+  }
+
+  .leaflet-control-zoom a:hover {
+    background: var(--color-surface-700);
+    color: var(--color-brand-400);
+  }
+
+  .leaflet-control-attribution {
+    background: rgb(28 38 33 / 0.85);
+    color: var(--color-content-muted);
+    font-size: 11px;
+  }
+
+  .leaflet-control-attribution a {
+    color: var(--color-brand-400);
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background: var(--color-surface-800);
+    color: var(--color-content-primary);
+  }
+}
+
+/* ==========================================================================
+   UTILIDADES PROPIAS
+   ========================================================================== */
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Oculta la barra de scroll sin perder el desplazamiento (filas de rutas). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
