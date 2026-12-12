@@ -1,6 +1,6 @@
 import { Route } from 'react-router-dom'
 import SplashScreen from '../../components/layout/SplashScreen'
-import LoginPage from '../../app/public/login/LoginPage'
+import LoginPage from '../public/login/LoginPage'
 import RegisterPage from '../public/register/RegisterPage'
 
 export const publicRoutes = [
